@@ -1,3 +1,4 @@
+
 name: Build ALLROUNDER AI APK
 
 on:
@@ -20,13 +21,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME"
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug
@@ -36,3 +39,4 @@ jobs:
         with:
           name: allrounder-ai-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          
